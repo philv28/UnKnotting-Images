@@ -71,7 +71,6 @@ def show_unordered_skeleton(gray01, coords_rc):
     plt.scatter(x, y, s=8, color="deepskyblue", alpha=0.9)
     plt.title("Skeleton (unordered)")
     plt.axis("off")
-    plt.savefig(r"C:\Users\phili\OneDrive\Documents\Final Project\UnKnotting-Images\Midterm_Results\Midterm_Image_6.png")
     plt.show()
 
 

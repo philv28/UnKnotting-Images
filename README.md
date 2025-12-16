@@ -6,7 +6,28 @@ This is where I got to at the point of the midterm presentation being due. I did
 
 ### Usage
 
-1. Open `Midterm_MST.py` and set the `image_path` variable at the bottom of the file to point to your input image.
-2. Run the script from the command line:
-   ```bash
-   python unordered_skeleton.py
+1. Open `Midterm_MST.py` and set the `image_path` variable at the bottom of the file to point to your input image. Then just run the code.
+
+
+## MST Unknotting Pipeline (with Ambiguity Flags)
+
+This script (`Final_MST.py`) takes a single input image containing a thin object or stroke (for example, cursive handwriting or a parasite), extracts a skeleton, and produces an ordered traversal of that skeleton using a **tangent-aware kNN graph and a Minimum Spanning Tree (MST)**. The final ordering backbone is obtained by computing the **weighted diameter path** of the MST via two Dijkstra sweeps.
+
+In addition to producing an ordering, the pipeline includes an **ambiguity detector** that flags parts of the path that are likely unreliable due to:
+- proximity to **junctions** in the skeleton (high-degree pixels),
+- strong **branch length asymmetry** at junctions,
+- large **geodesic jumps** along the skeleton (measured with BFS),
+- sharp **tangent direction changes** between consecutive points.
+
+When visualization is enabled, the script displays:
+1. The **unordered subsampled skeleton points**.
+2. The **diameter ordering**, colored by normalized index, with ambiguous points marked by red `x` symbols.
+
+---
+
+### Installation
+
+Install the required dependencies with:
+
+```bash
+pip install numpy scipy scikit-image networkx matplotlib pillow
