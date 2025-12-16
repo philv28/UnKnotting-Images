@@ -301,7 +301,6 @@ def mst_unknot_order(
             loc="lower right",
             frameon=True,
         )
-        plt.savefig(r"C:\Users\phili\OneDrive\Documents\Final Project\UnKnotting-Images\Final_MST_Results\MST_Image_6.png")
         plt.show()
 
     return {

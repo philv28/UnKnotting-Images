@@ -23,6 +23,40 @@ When visualization is enabled, the script displays:
 1. The **unordered subsampled skeleton points**.
 2. The **diameter ordering**, colored by normalized index, with ambiguous points marked by red `x` symbols.
 
+### Installation
+
+Install the required dependencies with:
+
+```bash
+pip install numpy scipy scikit-image networkx matplotlib pillow
+```
+### Usage
+
+1. Open `Final_MST.py` and set the `image_path` variable on line 331 to point to your input image. Then just run the code.
+
+## CST Unknotting Pipeline (Clustered Spanning Tree)
+
+This script (`Final_CST.py`) implements a **Clustered Spanning Tree (CST)**–based ordering method inspired by *Eshleman & Singh (2017)*. Starting from a single image containing a thin, self-crossing object (e.g., parasites or cursive strokes), the pipeline extracts a skeleton and produces a **global ordering of skeleton points** by combining **hierarchical clustering**, **geometric features**, and **skeleton-aware distances** :contentReference[oaicite:0]{index=0}.
+
+Unlike the MST approach, which builds a kNN graph directly, the CST method incrementally merges clusters of points and explicitly selects the **best bridge** between clusters at each merge step. This helps reduce long-range shortcuts that ignore the underlying skeleton topology.
+
+---
+
+### CST
+
+1. **Clustered Spanning Tree (CST)**  
+   - Points are hierarchically clustered using agglomerative clustering.
+   - At each merge, a small set of candidate endpoints from each cluster is evaluated.
+   - The best connecting edge is chosen using a cost that blends:
+     - Euclidean distance,
+     - tangent misalignment,
+     - normalized skeleton geodesic distance.
+
+2. **Ordering**  
+   The final ordering is extracted as the **weighted diameter path** of the CST.
+
+When visualization is enabled, the ordered path is shown overlaid on the original image and colored by traversal index.
+
 ---
 
 ### Installation
@@ -31,3 +65,8 @@ Install the required dependencies with:
 
 ```bash
 pip install numpy scipy scikit-image networkx matplotlib pillow
+```
+
+### Usage
+
+1. Open `Final_CST.py` and set the `image_path` variable on line 239 to point to your input image. Then just run the code.
